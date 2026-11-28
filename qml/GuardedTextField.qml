@@ -28,7 +28,7 @@ Ui.TextField {
     field.cursorPosition = start + value.length
   }
 
-  Keys.onPressed: function(event) {
+  Keys.onPressed: function (event) {
     var control = event.modifiers & Qt.ControlModifier
     var alt = event.modifiers & Qt.AltModifier
     var meta = event.modifiers & Qt.MetaModifier
@@ -37,8 +37,7 @@ Ui.TextField {
     if (event.key === Qt.Key_Escape) {
       field.escapePressed()
       event.accepted = field.consumesEscape
-    } else if ((control && event.key === Qt.Key_V) ||
-               (shift && event.key === Qt.Key_Insert)) {
+    } else if ((control && event.key === Qt.Key_V) || (shift && event.key === Qt.Key_Insert)) {
       // Calling Qt's paste path would reintroduce the unbounded clipboard read.
       event.accepted = true
     } else if (!alt && !meta && event.key === Qt.Key_Backspace) {
