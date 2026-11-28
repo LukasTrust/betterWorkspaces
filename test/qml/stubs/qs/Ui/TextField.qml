@@ -12,12 +12,37 @@ Item {
 
   property string text: ""
   property string placeholderText: ""
+  property bool readOnly: false
+  property int cursorPosition: text.length
+  property int selectionStart: -1
+  property int selectionEnd: -1
+  property bool cursorVisible: activeFocus
   property color foreground: "#ffffff"
   property color accent: "#88aaff"
   property var background: null
 
   signal accepted
   signal editingFinished
+
+  function select(start, end) {
+    selectionStart = start
+    selectionEnd = end
+    cursorPosition = end
+  }
+
+  function remove(start, end) {
+    text = text.slice(0, start) + text.slice(end)
+    cursorPosition = start
+    selectionStart = -1
+    selectionEnd = -1
+  }
+
+  function insert(position, value) {
+    text = text.slice(0, position) + value + text.slice(position)
+    cursorPosition = position + value.length
+    selectionStart = -1
+    selectionEnd = -1
+  }
 
   implicitWidth: 200
   implicitHeight: 30
