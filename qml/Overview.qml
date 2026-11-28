@@ -891,7 +891,7 @@ Item {
         }
       }
 
-      TextField {
+      GuardedTextField {
         id: searchInput
         objectName: "searchInput"
         anchors.fill: parent
@@ -902,13 +902,8 @@ Item {
         foreground: Color.menu.text
         onTextChanged: root.searchQuery = text
         onAccepted: root.openFirstSearchMatch()
-
-        Keys.onPressed: function (event) {
-          if (event.key === Qt.Key_Escape) {
-            root.clearSearch()
-            event.accepted = true
-          }
-        }
+        consumesEscape: true
+        onEscapePressed: root.clearSearch()
       }
     }
 

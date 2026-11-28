@@ -346,6 +346,7 @@ TestCase {
     })
 
     var field = findChild(view, "nameField")
+    verify(field.readOnly)
     field.text = "Work"
     field.accepted()
 

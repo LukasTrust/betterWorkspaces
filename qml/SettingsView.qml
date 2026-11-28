@@ -196,7 +196,7 @@ Item {
         Component {
           id: textControl
 
-          TextField {
+          GuardedTextField {
             objectName: "fieldInput"
             text: root.valueOf(row.modelData.key)
             placeholderText: "1, 2, 3, …"
@@ -311,7 +311,7 @@ Item {
             // Enter commits, rather than losing focus: renaming rebuilds
             // this very row (the repeater is keyed by name), so a commit on
             // focus loss would fire while the field is being torn down.
-            TextField {
+            GuardedTextField {
               objectName: "nameField"
               Layout.fillWidth: true
               text: setupRow.modelData

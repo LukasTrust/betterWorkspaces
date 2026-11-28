@@ -186,7 +186,73 @@ TestCase {
     var view = createView({
       workspaceLabels: "a, b, c"
     })
-    compare(fieldInput(view, "workspaceLabels").text, "a, b, c")
+    var input = fieldInput(view, "workspaceLabels")
+    compare(input.text, "a, b, c")
+    verify(input.readOnly)
+  }
+
+  function test_textFieldAcceptsTypingWithoutBecomingEditableToQt() {
+    var view = createView({
+      workspaceLabels: "a"
+    })
+    var input = fieldInput(view, "workspaceLabels")
+    input.forceActiveFocus()
+
+    keyClick(Qt.Key_B)
+    compare(input.text, "ab")
+    verify(input.readOnly)
+    verify(input.cursorVisible)
+
+    keyClick(Qt.Key_Backspace)
+    compare(input.text, "a")
+
+    keyClick(Qt.Key_V, Qt.ControlModifier)
+    compare(input.text, "a")
+
+    keyClick(Qt.Key_Insert, Qt.ShiftModifier)
+    compare(input.text, "a")
+  }
+
+  function test_textFieldDeletesAtTheCursor() {
+    var view = createView({
+      workspaceLabels: "abcd"
+    })
+    var input = fieldInput(view, "workspaceLabels")
+    input.forceActiveFocus()
+    input.cursorPosition = 1
+
+    keyClick(Qt.Key_Delete)
+    compare(input.text, "acd")
+    verify(input.readOnly)
+  }
+
+  function test_textFieldTypingReplacesTheSelection() {
+    var view = createView({
+      workspaceLabels: "abcd"
+    })
+    var input = fieldInput(view, "workspaceLabels")
+    input.forceActiveFocus()
+    input.select(1, 3)
+
+    keyClick(Qt.Key_X)
+    compare(input.text, "axd")
+  }
+
+  function test_textFieldBackspaceAndDeleteRemoveSelections() {
+    var view = createView({
+      workspaceLabels: "abcd"
+    })
+    var input = fieldInput(view, "workspaceLabels")
+    input.forceActiveFocus()
+
+    input.select(1, 3)
+    keyClick(Qt.Key_Backspace)
+    compare(input.text, "ad")
+
+    input.text = "abcd"
+    input.select(1, 3)
+    keyClick(Qt.Key_Delete)
+    compare(input.text, "ad")
   }
 
   function test_pressingEnterInATextFieldWritesTheEntryBack() {
@@ -535,6 +601,7 @@ TestCase {
     var view = createView({}, store)
 
     var field = nameFieldFor(view, "Work")
+    verify(field.readOnly)
     field.text = "Office"
     field.accepted()
 

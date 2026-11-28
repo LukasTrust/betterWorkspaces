@@ -1139,6 +1139,7 @@ TestCase {
     var search = findChild(view, "searchInput")
     verify(findChild(view, "searchBar").visible)
     verify(!search.activeFocus)
+    verify(search.readOnly)
 
     keyClick(Qt.Key_Slash)
     verify(search.activeFocus)

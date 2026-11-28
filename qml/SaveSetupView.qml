@@ -337,7 +337,7 @@ Item {
         }
       }
 
-      TextField {
+      GuardedTextField {
         id: nameField
         objectName: "nameField"
         Layout.fillWidth: true
